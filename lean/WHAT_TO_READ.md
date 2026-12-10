@@ -60,6 +60,27 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 ## 4. Verification
 
-Pending independent statement audit and cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed
-`bwrap` `lake comparator`).
+Independently audited against the frozen `v1.05` manuscript and cold-verified on Lean `v4.35.0`
+(`Mathlib v4.35.0`):
+
+- **Cold build & axiom audit (`bash scripts/check.sh`):** PASS (`3,580` jobs, `0` errors and `0`
+  warnings across all `9` zero-sorry proof modules / `11` `.lean` files total; `Audited 10 distinct
+  declarations across 5 mapped rows (8 unmapped)`; `AUDIT.md` exact match).
+- **Axiom reports (`PrintAxioms.lean` `3/3` + full public-theorem probe `10/10`):** Every compared
+  target and public theorem across `GeometricBounds`, `RegistrySolution`, and isolated
+  `GeometricBounds/Companion/ArithmeticInputs.lean` depends strictly on `[propext,
+  Classical.choice, Quot.sound]`, with `0` custom axioms.
+- **Whole-library kernel replay (`7/7` independent kernels):** `leanchecker` olean replay PASS (`7`
+  modules + `1` declaration-free parent = `8` inventoried, `91 s`, `3.1 GB` peak RSS); `leanexport`
+  PASS (`59,819` records, `439,513,535` bytes, SHA-256
+  `ea0a3ae24be954fa057d1c90e4bd690bf32d2e51fd88d410fd0a58ab769cdcc1`, `0` skipped unsafe/partial,
+  axioms strictly `propext, Quot.sound, Classical.choice`), accepted by all `6/6` export checkers
+  (`leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lean4lean --import` `59,816`
+  decls, bundled `nanoda` `62,019` decls, `con-leche --verified` `59,819` decls, `con-ron
+  --verified` `59,819` decls) plus 7th kernel standalone `nanoda 0.4.32` (`62,019` decls, `0`
+  errors).
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS across all `3` targets, `"definition_names": []`):**
+  standard (`Your solution is okay!`), external `nanoda 0.4.32` (`Your solution is okay!`),
+  `--paranoid` (all `6/6` kernels accepted on `59,695`/`59,692` decls -> `Your solution is okay!`),
+  and negative control (mutating `19 * Real.log 2` to `18 * Real.log 2` in `legendre_height`)
+  rejected (`exit 1`).

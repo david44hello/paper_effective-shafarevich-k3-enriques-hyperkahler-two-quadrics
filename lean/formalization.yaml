@@ -159,8 +159,18 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent statement audit against frozen v1.05 manuscript and cold verification passed on
+    Lean 4.35.0 (Mathlib v4.35.0): scripts/check.sh (3,580 jobs, 0 errors and 0 warnings across
+    all 9 zero-sorry proof modules, 10 audited mapped declarations across 5 mapped / 8 unmapped
+    rows, AUDIT.md exact match), PrintAxioms.lean (3/3) and full public-theorem probe (10/10)
+    strictly [propext, Classical.choice, Quot.sound], whole-library kernel_replay.sh (7 leaf
+    modules + 1 declaration-free root parent = 8 inventoried, 59,819 records, 439,513,535 bytes,
+    SHA-256 ea0a3ae24be954fa057d1c90e4bd690bf32d2e51fd88d410fd0a58ab769cdcc1) accepted by all 7/7
+    independent kernels (leanchecker, leanchecker-paranoid, lean4lean 59,816 decls, bundled nanoda
+    62,019 decls, con-leche --verified 59,819 decls, con-ron --verified 59,819 decls, and
+    standalone nanoda 0.4.32 62,019 decls), and sandboxed bwrap lake comparator (4/4 PASS across
+    all 3 targets: standard, external nanoda 0.4.32, --paranoid 6/6 kernels on 59,695/59,692
+    decls, and negative-control mutation rejected with exit 1).
 alignment:
   namespace: GeometricBounds
   statements:
