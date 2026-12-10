@@ -1,0 +1,9 @@
+step_id	module	declaration	depends_on	role
+1	GeometricBounds.FixedLattice	GeometricBounds.invariant_positive_of_isotropic	Mathlib	Comparator target 1: Proposition 4.2 Step 2(b) primitive invariant positive vector of square <= 2|G|
+2	GeometricBounds.Spin	GeometricBounds.hyperbolic_spin_section	Mathlib	Comparator target 2: Lemma 5.2 Step 1(ii) multiplicative even-Lipschitz spinor-norm section preserving all principal levels
+3	GeometricBounds.Legendre	GeometricBounds.legendre_height	Mathlib	Comparator target 3: Lemma 6.3 complete absolute logarithmic height comparison with constant (19/6) log 2
+4	GeometricBounds.LegendreCurve	GeometricBounds.legendre_discriminant; GeometricBounds.legendre_elliptic; GeometricBounds.legendre_j	GeometricBounds.Legendre	Supporting Weierstrass Legendre model discriminant 16 x^2(x-1)^2 and j-invariant identification
+5	GeometricBounds.Packing	GeometricBounds.double_packing	Mathlib	Supporting Theorem 3.1 Steps 2-3 Haar-volume double-sphere-packing count yielding exponents 8g^3 and 16g^4
+6	GeometricBounds.Projector	GeometricBounds.scaled_gram_projector	Mathlib	Supporting Theorem 3.1 Step 3 adjugate Gram-projector matrix identities
+7	RegistrySolution	(re-exports all 3 targets)	GeometricBounds.FixedLattice; GeometricBounds.Spin; GeometricBounds.Legendre	Unified Palomar Comparator solution module (isolated from Companion)
+8	GeometricBounds.Companion.ArithmeticInputs	GeometricBounds.Companion.StableHeightInput; GeometricBounds.Companion.SharpSzpiroInput; GeometricBounds.Companion.normalized_height_bound; GeometricBounds.Companion.cross_ratio_bound	GeometricBounds.LegendreCurve	Isolated UNREFEREED companion (explicit named Prop hypotheses, never imported by Comparator or root GeometricBounds)

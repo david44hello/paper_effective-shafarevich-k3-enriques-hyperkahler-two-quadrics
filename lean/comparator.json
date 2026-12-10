@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "GeometricBounds.invariant_positive_of_isotropic",
+    "GeometricBounds.hyperbolic_spin_section",
+    "GeometricBounds.legendre_height"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
